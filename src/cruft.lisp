@@ -250,7 +250,8 @@
                      ((setq disp-ht (cdr (assoc char dispatch-tables)))
                       (let ((sub-char-alist))
                         (maphash (lambda (k v)
-                                   (push (cons k v) sub-char-alist))
+                                   (when v
+                                     (push (cons k v) sub-char-alist)))
                                  disp-ht)
                         (values t char disp-fn t sub-char-alist)))
                      (t
